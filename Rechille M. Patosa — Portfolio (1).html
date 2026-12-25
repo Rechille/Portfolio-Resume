@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rechille M. Patosa — Virtual Assistant, Data Entry &amp; Customer Support</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Serif Headings) & DM Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Refined Demure Color Palette & Typography -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6F0',
+            sand: '#EFE6DA',
+            borderline: '#E5D9CC',
+            rose: '#C49794',
+            roseDark: '#AD7F7C',
+            sage: '#7D8E80',
+            charcoal: '#3A3532',
+            muted: '#665E59',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 26px -12px rgba(58, 53, 50, 0.08)',
+            lift: '0 14px 30px -14px rgba(58, 53, 50, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    ::selection {
+      background-color: #C49794;
+      color: #FAF6F0;
+    }
+
+    body {
+      background-color: #FAF6F0;
+      color: #3A3532;
+      font-family: 'DM Sans', system-ui, sans-serif;
+    }
+
+    /* Subtle scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gentle toast transition */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+  <!-- =========================================================
+       1. SUBTLE STICKY NAVIGATION
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Monogram -->
+      <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-8 h-8 rounded-full bg-sand border border-borderline flex items-center justify-center font-serif text-lg font-semibold text-charcoal group-hover:bg-rose group-hover:border-rose group-hover:text-ivory transition-colors">
+          R
+        </span>
+        <span class="font-serif text-xl font-medium tracking-wide text-charcoal">
+          Rechille M. Patosa
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-muted font-medium">
+        <a href="#services" class="hover:text-roseDark transition-colors">Services</a>
+        <a href="#experience" class="hover:text-roseDark transition-colors">Experience</a>
+        <a href="#tools" class="hover:text-roseDark transition-colors">Tools</a>
+        <a href="#contact" class="px-4 py-2 rounded-full bg-rose text-ivory hover:bg-roseDark transition-colors">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-xl text-charcoal hover:bg-sand transition-colors">
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <nav id="mobileMenu" class="hidden md:hidden border-t border-borderline bg-ivory px-5 py-4 space-y-1.5 shadow-soft">
+      <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:bg-sand hover:text-charcoal transition-colors">Services</a>
+      <a href="#experience" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:bg-sand hover:text-charcoal transition-colors">Experience</a>
+      <a href="#tools" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:bg-sand hover:text-charcoal transition-colors">Tools</a>
+      <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium bg-rose text-ivory text-center hover:bg-roseDark transition-colors mt-2">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <!-- EDIT: Update intro here -->
+    <section id="home" class="relative pt-14 pb-16 sm:pt-24 sm:pb-24 overflow-hidden">
+      <!-- Subtle botanical line accent -->
+      <svg class="pointer-events-none absolute -top-6 right-0 w-44 h-44 sm:w-64 sm:h-64 text-sage/20" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M180 10C140 50 110 95 95 165" stroke-linecap="round" />
+        <path d="M150 42C125 32 108 42 102 60C124 62 140 56 150 42Z" />
+        <path d="M128 78C148 70 166 78 172 95C152 98 136 92 128 78Z" />
+        <path d="M112 112C88 104 70 116 66 132C86 134 102 126 112 112Z" />
+      </svg>
+
+      <div class="relative max-w-4xl mx-auto px-5 sm:px-8 text-center sm:text-left">
+        <!-- Eyebrow Label -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand border border-borderline text-xs font-medium text-muted tracking-wide mb-6">
+          <span class="w-2 h-2 rounded-full bg-sage"></span>
+          BS Information Technology &bull; Philippines
+        </div>
+
+        <!-- Heading -->
+        <h1 class="font-serif text-4xl sm:text-6xl font-semibold text-charcoal leading-[1.08] tracking-tight">
+          Rechille M. Patosa
+        </h1>
+        <p class="font-serif italic text-lg sm:text-xl text-roseDark mt-1.5">
+          also known as Chille
+        </p>
+
+        <!-- Subtitle -->
+        <p class="text-base sm:text-lg font-medium text-charcoal/90 mt-5 leading-relaxed max-w-2xl mx-auto sm:mx-0">
+          Virtual Assistant &bull; Data Entry &bull; E-commerce Customer Support
+        </p>
+
+        <!-- Short Warm Introduction -->
+        <p class="text-sm sm:text-base text-muted mt-4 leading-relaxed max-w-xl mx-auto sm:mx-0">
+          Detail-oriented IT graduate bringing real experience in inbound customer care, accurate Google Sheets operations, and graphic layout support&mdash;ready to help remote teams stay organized.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 max-w-sm sm:max-w-none mx-auto sm:mx-0">
+          <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-rose text-ivory text-sm font-medium hover:bg-roseDark transition-colors shadow-soft">
+            Contact Me
+          </a>
+          <a href="#experience" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-transparent border border-borderline text-charcoal text-sm font-medium hover:border-rose hover:text-roseDark transition-colors">
+            View Experience
+          </a>
+        </div>
+
+        <!-- Languages Pill Note -->
+        <div class="mt-7 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand/70 border border-borderline text-xs text-muted">
+          <span class="text-sage font-medium">Languages:</span>
+          English &bull; Tagalog &bull; Bisaya
+        </div>
+      </div>
+    </section>
+
+    <!-- Delicate Divider -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-borderline"></div>
+    </div>
+
+    <!-- =========================================================
+         3. SERVICES ("HOW I CAN HELP")
+         ========================================================= -->
+    <section id="services" class="py-16 sm:py-22">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="max-w-xl mb-10 reveal">
+          <p class="text-xs uppercase tracking-[0.2em] text-roseDark font-medium mb-2">Services</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
+            How I Can Help
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Service 1 -->
+          <article class="reveal bg-sand border border-borderline rounded-3xl p-6 sm:p-7 shadow-soft hover:shadow-lift transition-all flex flex-col">
+            <div class="w-11 h-11 rounded-2xl bg-ivory border border-borderline text-roseDark flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2.5 leading-snug">
+              Virtual Assistance &amp; Admin Support
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Inbox upkeep, file organization, research, document drafting, and everyday administrative coordination.
+            </p>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="reveal bg-sand border border-borderline rounded-3xl p-6 sm:p-7 shadow-soft hover:shadow-lift transition-all flex flex-col">
+            <div class="w-11 h-11 rounded-2xl bg-ivory border border-borderline text-sage flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2.5 leading-snug">
+              Data Entry &amp; Google Sheets
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Accurate data encoding, inventory and liquidation logs, specification matching, and tidy quotation preparation.
+            </p>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="reveal bg-sand border border-borderline rounded-3xl p-6 sm:p-7 shadow-soft hover:shadow-lift transition-all flex flex-col">
+            <div class="w-11 h-11 rounded-2xl bg-ivory border border-borderline text-roseDark flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2.5 leading-snug">
+              E-commerce Customer Support
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Calm, patient inbound customer care, clear written communication, and dependable issue handling.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delicate Divider -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-borderline"></div>
+    </div>
+
+    <!-- =========================================================
+         4. EXPERIENCE & BACKGROUND
+         ========================================================= -->
+    <!-- EDIT: Update experience here -->
+    <section id="experience" class="py-16 sm:py-22">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="max-w-xl mb-10 reveal">
+          <p class="text-xs uppercase tracking-[0.2em] text-sage font-medium mb-2">Background</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
+            Experience &amp; Background
+          </h2>
+        </div>
+
+        <div class="space-y-5">
+          <!-- VXI Global Solutions -->
+          <article class="reveal bg-sand border border-borderline rounded-3xl p-6 sm:p-8 shadow-soft">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 mb-3">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-[26px] font-semibold text-charcoal leading-tight">
+                  VXI Global Solutions
+                </h3>
+                <p class="text-sm font-medium text-roseDark mt-0.5">
+                  Account Associate / Inbound Customer Care Agent
+                </p>
+              </div>
+              <span class="inline-flex w-fit px-3.5 py-1 rounded-full bg-ivory border border-borderline text-xs font-medium text-muted">
+                Oct &ndash; Nov 2026
+              </span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              Handled inbound customer support calls on the Ultramint account, assisting customers patiently with account questions and maintaining clear, empathetic communication on night shifts.
+            </p>
+          </article>
+
+          <!-- TechXChange -->
+          <article class="reveal bg-sand border border-borderline rounded-3xl p-6 sm:p-8 shadow-soft">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 mb-3">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-[26px] font-semibold text-charcoal leading-tight">
+                  TechXChange
+                </h3>
+                <p class="text-sm font-medium text-sage mt-0.5">
+                  Operations Associate &amp; Personal Assistant
+                </p>
+              </div>
+              <span class="inline-flex w-fit px-3.5 py-1 rounded-full bg-ivory border border-borderline text-xs font-medium text-muted">
+                Until May 2026
+              </span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              Supported wholesale trading operations for IT and engineering supplies&mdash;handling product sourcing, specification matching, accurate data encoding in Google Sheets, inventory logs, delivery coordination, and quotation preparation.
+            </p>
+          </article>
+
+          <!-- FabLab Caraga -->
+          <article class="reveal bg-sand border border-borderline rounded-3xl p-6 sm:p-8 shadow-soft">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 mb-3">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-[26px] font-semibold text-charcoal leading-tight">
+                  FabLab Caraga
+                </h3>
+                <p class="text-sm font-medium text-roseDark mt-0.5">
+                  Design Assistant (OJT Internship)
+                </p>
+              </div>
+              <span class="inline-flex w-fit px-3.5 py-1 rounded-full bg-ivory border border-borderline text-xs font-medium text-muted">
+                OJT Internship
+              </span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              Drafted layouts for posters, stickers, and signage, enhanced logos, and kept digital design assets neatly organized.
+            </p>
+          </article>
+
+          <!-- Capstone Project — ECOQUEST -->
+          <article class="reveal bg-sand border border-borderline rounded-3xl p-6 sm:p-8 shadow-soft">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 mb-3">
+              <div>
+                <h3 class="font-serif text-2xl sm:text-[26px] font-semibold text-charcoal leading-tight">
+                  Capstone Project &mdash; ECOQUEST
+                </h3>
+                <p class="text-sm font-medium text-sage mt-0.5">
+                  University Project
+                </p>
+              </div>
+              <span class="inline-flex w-fit px-3.5 py-1 rounded-full bg-ivory border border-borderline text-xs font-medium text-muted">
+                Completed May 2026
+              </span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              Built a mobile persuasive game promoting sustainable eco-tourism in the Caraga Region using Unity Engine and C# (with static imagery, completed as part of BSIT capstone requirements).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delicate Divider -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-borderline"></div>
+    </div>
+
+    <!-- =========================================================
+         5. TOOLS & EDUCATION
+         ========================================================= -->
+    <section id="tools" class="py-16 sm:py-22">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="max-w-xl mb-10 reveal">
+          <p class="text-xs uppercase tracking-[0.2em] text-roseDark font-medium mb-2">Capabilities</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
+            Tools &amp; Education
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Column 1: Tools & Skills -->
+          <div class="reveal bg-sand border border-borderline rounded-3xl p-6 sm:p-8 shadow-soft">
+            <h3 class="font-serif text-2xl font-semibold text-charcoal mb-4">
+              Tools &amp; Skills
+            </h3>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderline text-xs sm:text-sm text-charcoal">Google Sheets</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderline text-xs sm:text-sm text-charcoal">Google Docs</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderline text-xs sm:text-sm text-charcoal">Canva</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderline text-xs sm:text-sm text-charcoal">Graphic Layout</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderline text-xs sm:text-sm text-charcoal">Data Encoding</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderline text-xs sm:text-sm text-charcoal">Product Sourcing</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderline text-xs sm:text-sm text-charcoal">Quotations</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderline text-xs sm:text-sm text-charcoal">Inbound Customer Support</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderline text-xs sm:text-sm text-charcoal">Unity Engine &amp; C# (Academic)</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderline text-xs sm:text-sm text-charcoal">English / Tagalog / Bisaya</span>
+            </div>
+          </div>
+
+          <!-- Column 2: Education Card -->
+          <div class="reveal bg-sand border border-borderline rounded-3xl p-6 sm:p-8 shadow-soft flex flex-col justify-center">
+            <p class="text-xs uppercase tracking-[0.18em] text-sage font-medium mb-3">Education</p>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal leading-snug">
+              Bachelor of Science in Information Technology
+            </h3>
+            <p class="text-sm sm:text-base text-muted mt-2">
+              Caraga State University (2026)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CONTACT ME SECTION (#contact)
+         ========================================================= -->
+    <!-- EDIT: Contact email -->
+    <section id="contact" class="py-16 sm:py-24 bg-sand/70 border-t border-borderline">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center reveal">
+        <!-- Minimalist botanical divider -->
+        <svg class="w-10 h-6 mx-auto text-sage/75 mb-4" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M4 12h40" stroke-linecap="round" />
+          <path d="M24 12c0-4 3-7 7-7-1 4-3 7-7 7Z" fill="currentColor" fill-opacity="0.15" />
+          <path d="M24 12c0-4-3-7-7-7 1 4 3 7 7 7Z" fill="currentColor" fill-opacity="0.15" />
+        </svg>
+
+        <p class="text-xs uppercase tracking-[0.2em] text-roseDark font-medium mb-2">Get in Touch</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal">
+          Contact Me
+        </h2>
+        <p class="text-sm sm:text-base text-muted mt-4 leading-relaxed max-w-xl mx-auto">
+          Open to remote Virtual Assistant, Data Entry, Admin Support, and E-commerce Customer Support roles. Feel free to send a message anytime.
+        </p>
+
+        <!-- Prominent Email Display -->
+        <div class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ivory border border-borderline text-charcoal text-sm sm:text-base font-medium shadow-soft break-all">
+          <svg class="w-4 h-4 text-roseDark shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span id="emailText">patosarechille@gmail.com</span>
+        </div>
+
+        <!-- Email Me & Copy Email Buttons -->
+        <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-sm sm:max-w-none mx-auto">
+          <a href="mailto:patosarechille@gmail.com"
+             class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-rose text-ivory text-sm font-medium hover:bg-roseDark transition-colors shadow-soft">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Email Me
+          </a>
+
+          <button id="copyEmailBtn" type="button"
+                  class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-ivory border border-borderline text-charcoal text-sm font-medium hover:border-sage hover:text-sage transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copyEmailLabel">Copy Email</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       7. SUBTLE FOOTER
+       ========================================================= -->
+  <footer class="bg-ivory border-t border-borderline py-7">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+      <p>&copy; 2026 Rechille M. Patosa</p>
+      <button id="openNotesBtn" type="button" class="underline underline-offset-4 decoration-borderline hover:text-roseDark hover:decoration-roseDark transition-colors">
+        Page Notes
+      </button>
+    </div>
+  </footer>
+
+  <!-- Gentle Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 px-5 py-2.5 rounded-full bg-charcoal text-ivory text-xs sm:text-sm font-medium shadow-lift">
+    Email copied to clipboard.
+  </div>
+
+  <!-- =========================================================
+       "PAGE NOTES" MODAL
+       ========================================================= -->
+  <div id="notesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/40 backdrop-blur-sm p-4">
+    <div class="bg-ivory border border-borderline rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-lift space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <h3 class="font-serif text-2xl font-semibold text-charcoal">Page Notes</h3>
+        <button id="closeNotesBtn" type="button" aria-label="Close" class="p-1.5 rounded-full text-muted hover:bg-sand hover:text-charcoal transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="space-y-3 text-sm text-muted leading-relaxed">
+        <p>
+          This portfolio is intentionally honest and clean&mdash;there are no invented metrics, fake stats, or bracketed placeholders.
+        </p>
+        <p>
+          Whenever you want to update your text, experience, or contact details, you can simply ask your assistant to edit it for you, or open <code class="bg-sand px-1.5 py-0.5 rounded text-xs">index.html</code> and look for the labeled <code class="bg-sand px-1.5 py-0.5 rounded text-xs">&lt;!-- EDIT: ... --&gt;</code> sections.
+        </p>
+      </div>
+      <button id="closeNotesBtnBottom" type="button" class="w-full py-2.5 rounded-full bg-rose text-ivory text-sm font-medium hover:bg-roseDark transition-colors">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCRIPTS
+       ========================================================= -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMenu() {
+      const isClosed = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', isClosed);
+      menuIconClose.classList.toggle('hidden', !isClosed);
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+      });
+    });
+
+    // Copy Email button with fallback and "Copied!" feedback
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyEmailLabel = document.getElementById('copyEmailLabel');
+    const toast = document.getElementById('toast');
+    const emailAddress = 'patosarechille@gmail.com';
+
+    let toastTimer;
+    let labelTimer;
+
+    function showCopiedFeedback() {
+      copyEmailLabel.textContent = 'Copied!';
+      toast.textContent = 'Email copied: ' + emailAddress;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(labelTimer);
+      labelTimer = setTimeout(() => {
+        copyEmailLabel.textContent = 'Copy Email';
+      }, 2200);
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    function fallbackCopy(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showCopiedFeedback();
+      } catch (err) {
+        toast.textContent = 'Please copy manually: ' + text;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+      }
+      document.body.removeChild(temp);
+    }
+
+    copyEmailBtn.addEventListener('click', () => {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(emailAddress)
+          .then(showCopiedFeedback)
+          .catch(() => fallbackCopy(emailAddress));
+      } else {
+        fallbackCopy(emailAddress);
+      }
+    });
+
+    // Page Notes modal
+    const notesModal = document.getElementById('notesModal');
+    const openNotesBtn = document.getElementById('openNotesBtn');
+    const closeNotesBtn = document.getElementById('closeNotesBtn');
+    const closeNotesBtnBottom = document.getElementById('closeNotesBtnBottom');
+
+    function openNotes() {
+      notesModal.classList.remove('hidden');
+      notesModal.classList.add('flex');
+    }
+    function closeNotes() {
+      notesModal.classList.add('hidden');
+      notesModal.classList.remove('flex');
+    }
+
+    openNotesBtn.addEventListener('click', openNotes);
+    closeNotesBtn.addEventListener('click', closeNotes);
+    closeNotesBtnBottom.addEventListener('click', closeNotes);
+    notesModal.addEventListener('click', (e) => {
+      if (e.target === notesModal) closeNotes();
+    });
+
+    // Subtle scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
